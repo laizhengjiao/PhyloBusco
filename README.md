@@ -1,4 +1,4 @@
-# PhyloBUSCO
+# PhyloBusco
 
 <p align="center">
   <img src="logo.png" alt="PhyloBUSCO logo" width="220">
