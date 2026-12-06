@@ -4,9 +4,9 @@
   <img src="logo.png" alt="PhyloBUSCO logo" width="220">
 </p>
 
-PhyloBUSCO (`phylobusco`) is a command-line pipeline for phylogenomic analysis based on single-copy genes. It covers the full workflow: single-copy gene extraction, alignment, concatenation-based tree inference, coalescent species tree inference, and result visualization.
+PhyloBusco (`phylobusco`) is a command-line pipeline for phylogenomic analysis based on single-copy genes. It covers the full workflow: single-copy gene extraction, alignment, concatenation-based tree inference, coalescent species tree inference, and result visualization.
 
-![PhyloBUSCO workflow](workflow.png)
+![PhyloBusco workflow](workflow.png)
 
 ## Installation
 
