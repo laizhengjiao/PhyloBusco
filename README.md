@@ -4,7 +4,7 @@
   <img src="logo.png" alt="PhyloBUSCO logo" width="220">
 </p>
 
-PhyloBUSCO is a pipeline script (`phylobusco.sh`) for phylogenomic analysis based on single-copy genes. It covers the full workflow: single-copy gene extraction, alignment, concatenation-based tree inference, coalescent species tree inference, and result visualization.
+PhyloBUSCO (`phylobusco`) is a command-line pipeline for phylogenomic analysis based on single-copy genes. It covers the full workflow: single-copy gene extraction, alignment, concatenation-based tree inference, coalescent species tree inference, and result visualization.
 
 ![PhyloBUSCO workflow](workflow.png)
 
@@ -17,7 +17,7 @@ conda install -c bioconda -c conda-forge -c laizhengjiao phylobusco
 Check the help page:
 
 ```bash
-phylobusco.sh -h
+phylobusco -h
 ```
 
 ## Subcommands
@@ -31,14 +31,14 @@ phylobusco.sh -h
 | `itolcolourconfig` | Generate an iTOL `DATASET_COLORSTRIP` config file from a CSV/TSV table |
 | `sra2species` | Look up species names for NCBI SRA accessions and rename SRA-named files/folders by species |
 
-Use `-h` with any subcommand to see all options, e.g. `./phylobusco.sh phylogeny -h`.
+Use `-h` with any subcommand to see all options, e.g. `phylobusco phylogeny -h`.
 
 ## Typical Workflow
 
 ### 1. extract: Extract single-copy genes
 
 ```bash
-./phylobusco.sh extract \
+phylobusco extract \
     -gf genomes/ -tf transcriptomes/ -pf proteins/ \
     -l busco_downloads/lineages/insecta_odb10 \
     -o busco_out -t 16
@@ -51,7 +51,7 @@ Output: `busco_out/<genome|transcriptome|protein>/<species>/*.faa`, `clean_repor
 ### 2. phylogeny: Alignment, concatenation and tree inference
 
 ```bash
-./phylobusco.sh phylogeny -if busco_out -o phylo_out \
+phylobusco phylogeny -if busco_out -o phylo_out \
     -p 0.9 -t 32 -j 8 -trimal -og Species_A,Species_B
 ```
 
@@ -73,7 +73,7 @@ Main output: `mafft/`, `trimal/`, `concatenation/concatenation.fa`, `concatenati
 ### 3. speciestree: Coalescent species tree
 
 ```bash
-./phylobusco.sh speciestree -alinfiles phylo_out/trimal -o st_out -bt fasttree -t 16
+phylobusco speciestree -alinfiles phylo_out/trimal -o st_out -bt fasttree -t 16
 ```
 
 `-bt` accepts `fasttree` (default) or `iqtree`; `-j` sets the number of gene trees built in parallel; `-ub` sets bootstrap replicates (default 1000). The final species tree is inferred with `wastral -S -R -u 3`.
@@ -83,7 +83,7 @@ Output: `st_out/genetrees/all_gene_trees.tre`, `st_out/final_species_tree/specie
 ### 4. matrixheatmap: Matrix quality visualization
 
 ```bash
-./phylobusco.sh matrixheatmap \
+phylobusco matrixheatmap \
     --fasta phylo_out/concatenation/concatenation.fa \
     --partition phylo_out/concatenation/analysis.partitions \
     -o heatmap_out
@@ -94,7 +94,7 @@ Optional: `--prefix` (default `matrixheatmap`), `--window` (sliding window size,
 ### 5. itolcolourconfig: iTOL color strip
 
 ```bash
-./phylobusco.sh itolcolourconfig --csv groups.csv -o itol_colorstrip.txt
+phylobusco itolcolourconfig --csv groups.csv -o itol_colorstrip.txt
 ```
 
 The first column of the input table must be `Scientificname`, and the table must contain exactly one grouping column. Optional: `--delimiter auto|,|tab|;`, `--dataset-label`, `--legend-title`, `--strip-width` (default 25), `--color-branches 0|1` (default 1).
@@ -102,9 +102,9 @@ The first column of the input table must be `Scientificname`, and the table must
 ### Other: sra2species
 
 ```bash
-./phylobusco.sh sra2species -S SRR1234567 SRR7654321   # Print SRA accessions and species names
-./phylobusco.sh sra2species -F sra_list.txt            # Read accessions from a file
-./phylobusco.sh sra2species -D raw_data/               # Rename SRA-named files/folders in a directory to species names
+phylobusco sra2species -S SRR1234567 SRR7654321   # Print SRA accessions and species names
+phylobusco sra2species -F sra_list.txt            # Read accessions from a file
+phylobusco sra2species -D raw_data/               # Rename SRA-named files/folders in a directory to species names
 ```
 
 `-S`, `-F` and `-D` are mutually exclusive.
